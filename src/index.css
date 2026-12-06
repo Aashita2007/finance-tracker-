@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-steel: #6C7A89;
+  --color-slate-deep: #161E26;
+  --color-slate-card: #202B36;
+  --color-slate-surface: #18212A;
+  --color-white: #FFFFFF;
+}
+
+:root {
+  --bg-main: #161E26;
+  --bg-card: #202B36;
+  --bg-card-secondary: #18212A;
+  --text-main: #FFFFFF;
+  --text-muted: #94A3B8;
+  --border-color: rgba(108, 122, 137, 0.32);
+  --shadow-subtle: 0 8px 28px -4px rgba(0, 0, 0, 0.35);
+}
+
+.dark {
+  --bg-main: #10161C;
+  --bg-card: #18212A;
+  --bg-card-secondary: #131A21;
+  --text-main: #FFFFFF;
+  --text-muted: #94A3B8;
+  --border-color: rgba(108, 122, 137, 0.35);
+  --shadow-subtle: 0 8px 28px -4px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  background: linear-gradient(180deg, #161E26 0%, #1C2630 50%, #131A21 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+/* Dual-shade metallic heading & text utility (#FFFFFF <-> #6C7A89) */
+.dual-text {
+  background: linear-gradient(to right, #FFFFFF, #6C7A89);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #131A21;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6C7A89;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Smooth Transitions */
+.transition-smooth {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus Ring Custom */
+*:focus-visible {
+  outline: 2px solid #6C7A89;
+  outline-offset: 2px;
+}
+
+/* Card glassmorphism subtle effect */
+.fin-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.fin-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.45);
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
